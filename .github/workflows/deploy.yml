@@ -20,7 +20,7 @@ jobs:
         run: |
           python3 shiraz/go-wasm/bootstrap_font.py
           (cd shiraz/go-wasm && GOOS=js GOARCH=wasm go build -o ../../public/shiraz-assemble.wasm .)
-          cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" public/
+          cp "$(go env GOROOT)/misc/wasm/wasm_exec.js" public/
       - name: Fetch AOT runtime image
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |

@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.png">
+<title>DroidLab</title><style>
+:root{color-scheme:dark}body{margin:0;background:#101418;color:#e8eef2;font:16px -apple-system,sans-serif}
+[hidden]{display:none!important}
+#library{padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+button,.pick{background:#24303a;color:inherit;border:0;border-radius:10px;padding:12px 16px;font:inherit}
+.pick{background:#8fd3a8;color:#101418;display:inline-block}
+li{list-style:none;padding:14px 0;border-bottom:1px solid #24303a;overflow-wrap:anywhere}ul{padding:0}
+small{display:block;color:#9fb0bb;margin:4px 0 8px}
+#player{position:fixed;inset:0;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{width:100%;height:100%;display:block;object-fit:contain}
+#exit{position:absolute;inset:0;display:grid;place-content:center;gap:12px;background:#000c}
+</style></head><body>
+<main id="library"><h1>DroidLab</h1>
+<p>Only open APKs you trust.</p>
+<label class="pick">Import APK<input id="file" type="file" accept=".apk" hidden></label>
+<p><label>Speed <select id="width"><option value="270">Fastest</option><option value="360" selected>Balanced</option></select></label> <label>Memory <select id="memory"><option value="512">512 MB</option><option value="768" selected>768 MB</option><option value="1024">1 GB</option></select></label></p>
+<p><label>Online relay (optional) <input id="wisp" type="url" placeholder="wss://your-relay/" autocapitalize="off"></label><small>The relay sees where apps connect and any unencrypted data. Use one you trust.</small></p>
+<p id="status" role="status"></p><ul id="apps"></ul><small id="usage"></small><button id="wipe">Clear all data</button><small><a href="./licenses/GPL-3.0.txt">GPL-3.0</a>, powered by Shiraz and <a href="./licenses/UNKERNEL-NOTICE.txt">unkernel</a></small></main>
+<div id="player" hidden><canvas></canvas><p id="boot" style="position:absolute;top:45%;width:100%;text-align:center;pointer-events:none"></p><div id="exit" hidden>
+<button id="resume">Resume</button><button id="quit">Return to library</button></div></div>
+<script type="module" src="./src/main.js"></script></body></html>

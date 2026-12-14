@@ -1,0 +1,4 @@
+{"name":"droidlab","private":true,"type":"module","license":"GPL-3.0-only",
+"scripts":{"dev":"vite","build":"vite build","preview":"vite preview"},
+"dependencies":{"unkernel":"0.2.0-261124-c08e977"},
+"devDependencies":{"vite":"6.3.5"}}

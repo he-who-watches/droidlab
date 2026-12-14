@@ -1,0 +1,36 @@
+name: Deploy
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+permissions: { contents: read, pages: write, id-token: write }
+env:
+  SHIRAZ_REF: eabab5cfbf4a023dfeeb92e4e3c8f91826574740
+  SHIRAZ_VERSION: 0.372.1
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: spectre-oss/shiraz, ref: "${{ env.SHIRAZ_REF }}", path: shiraz }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-go@v5
+        with: { go-version-file: shiraz/go-wasm/go.mod }
+      - name: Build APK inspector
+        run: |
+          python3 shiraz/go-wasm/bootstrap_font.py
+          (cd shiraz/go-wasm && GOOS=js GOARCH=wasm go build -o ../../public/shiraz-assemble.wasm .)
+          cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" public/
+      - name: Fetch AOT runtime image
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          f=Shiraz-Browser-Runtime-$SHIRAZ_VERSION-aarch64.erofs
+          gh release download v$SHIRAZ_VERSION -R spectre-oss/shiraz -p "$f" -D public/runtime
+          sha=$(sha256sum public/runtime/$f | cut -d' ' -f1)
+          echo "{\"kind\":\"http-image\",\"format\":\"erofs\",\"url\":\"./runtime/$f\",\"version\":\"$SHIRAZ_VERSION\",\"sha256\":\"$sha\"}" > public/runtime/runtime.json
+      - run: npm install
+      - run: mkdir -p public/unkernel && cp node_modules/unkernel/dist/unkernel.wasm public/unkernel/
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - uses: actions/deploy-pages@v4
